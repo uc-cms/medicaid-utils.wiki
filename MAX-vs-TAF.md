@@ -42,11 +42,11 @@ df_ndc  = ip.dct_files["line_ndc_codes"]   # NDC codes
 
 Most functions accept a `cms_format` parameter:
 ```python
-# MAX
+# MAX (after constructing LST_DIAG_CD from DIAG_CD_* columns)
 score(ip.df, lst_diag_col_name="LST_DIAG_CD", cms_format="MAX")
 
-# TAF
-score(ip.dct_files["base"], lst_diag_col_name="LST_DIAG_CD", cms_format="TAF")
+# TAF (after calling ip.gather_bene_level_diag_ndc_codes())
+score(ip.dct_files["base_diag_codes"], lst_diag_col_name="LST_DIAG_CD", cms_format="TAF")
 ```
 
 ### Cohort Extraction

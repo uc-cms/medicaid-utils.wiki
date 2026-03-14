@@ -22,8 +22,8 @@ Based on the [USDA RUCA 3.1 classification](https://www.ers.usda.gov/data-produc
 ### RUCC Codes (Rural-Urban Continuum)
 
 Based on the [USDA Rural-Urban Continuum Codes](https://www.ers.usda.gov/data-products/rural-urban-continuum-codes/):
-- Codes **1–7**: Metropolitan/Urban
-- Codes **8–9**: Rural
+- Codes **1–3**: Metro counties
+- Codes **4–9**: Non-metro counties (4–7 urban, 8–9 rural)
 
 ## Primary Care Service Areas (PCSA)
 
@@ -50,4 +50,4 @@ The geographic data bundled with medicaid-utils was compiled from:
 | RUCC codes | [USDA Economic Research Service](https://www.ers.usda.gov/data-products/rural-urban-continuum-codes/) |
 | PCSA crosswalk | [Dartmouth Atlas](https://data.dartmouthatlas.org/supplemental/) |
 | ZIP-ZCTA crosswalk | [UDS Mapper](https://udsmapper.org/zip-code-to-zcta-crosswalk/) |
-| ZIP centroids | [NBER](https://nber.org/distance/2016/gaz/zcta5/gaz2016zcta5centroid.csv) |
+| ZIP centroids | [SimpleMaps](https://simplemaps.com/data/us-zips), [GeoNames](http://download.geonames.org/export/zip/) |
