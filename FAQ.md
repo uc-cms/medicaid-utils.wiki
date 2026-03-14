@@ -30,7 +30,7 @@ Not directly — you need to convert to Parquet first. See [[Data Layout]] for c
 
 ### What's the difference between MAX and TAF?
 
-MAX (Medicaid Analytic eXtract) covers 1999–2015 with ICD-9 coding. TAF (T-MSIS Analytic Files) covers 2014–present with ICD-10 coding. See [[MAX vs TAF]] for a detailed comparison.
+MAX (Medicaid Analytic eXtract) covers 1999–2015 with ICD-9 coding. TAF (T-MSIS Analytic Files) covers 2014–present with ICD-10 coding. Both have IP, OT, RX, and PS claim types, though medicaid-utils currently only implements MAX RX preprocessing for TAF. See [[MAX vs TAF]] for a detailed comparison.
 
 ### How much RAM do I need?
 

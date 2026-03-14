@@ -99,6 +99,37 @@ After extraction, the export folder contains:
 - `cohort_exclusions_{TYPE}_{STATE}_{YEAR}.parquet` — filter statistics
 - Exported claim files in the requested format (CSV or Parquet)
 
+### Cohort File Columns
+
+The `cohort_{STATE}_{YEAR}.csv` file contains these columns (indexed by `BENE_MSIS`):
+
+| Column Pattern | Description |
+|----------------|-------------|
+| `include` | 1 if patient is included in the final cohort, 0 if excluded |
+| `YEAR` | Claim year |
+| `STATE_CD` | State code |
+| `birth_date` | Date of birth (merged from PS file) |
+| `{type}_diag_{condition}` | 1 if condition found in that claim type (e.g., `ip_diag_diabetes_t2`) |
+| `{type}_diag_{condition}_date` | Date of first occurrence of the condition |
+| `{type}_proc_{procedure}` | 1 if procedure found in that claim type (e.g., `ip_proc_methadone`) |
+| `{type}_proc_{procedure}_date` | Date of first occurrence of the procedure |
+| `{type}_diag_condn` | 1 if ANY diagnosis condition matched in that claim type |
+| `{type}_diag_condn_date` | Date of first ANY diagnosis condition |
+| `{type}_proc_condn` | 1 if ANY procedure condition matched in that claim type |
+| `{type}_proc_condn_date` | Date of first ANY procedure condition |
+
+Where `{type}` is the claim type (`ip`, `ot`, `ot_line`), `{condition}` comes from your `dct_diag_codes` keys, and `{procedure}` comes from your `dct_proc_codes` keys.
+
+### Exclusion Columns on Claim Files
+
+During preprocessing, claims are flagged with exclusion columns (prefixed `excl_`). Filter keys in `dct_filters` omit the `excl_` prefix:
+
+**IP claims:** `excl_missing_dob`, `excl_missing_admsn_date`, `excl_encounter_claim`, `excl_capitation_claim`, `excl_ffs_claim`, `excl_delivery`, `excl_female`, `excl_duplicated`
+
+**OT claims:** `excl_missing_dob`, `excl_missing_srvc_bgn_date`, `excl_encounter_claim`, `excl_capitation_claim`, `excl_ffs_claim`, `excl_female`, `excl_duplicated`
+
+**PS claims:** `excl_duplicated_bene_id`
+
 ## Multiple States
 
 ```python
