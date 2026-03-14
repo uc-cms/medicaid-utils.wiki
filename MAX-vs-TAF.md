@@ -32,10 +32,10 @@ df = ip.df  # Single Dask DataFrame
 from medicaid_utils.preprocessing import taf_ip
 
 ip = taf_ip.TAFIP(year=2019, state="AL", data_root="/data/cms")
-df_base = ip.dct_files["base"]   # Header/base records
-df_line = ip.dct_files["line"]   # Line-level detail
-df_dx   = ip.dct_files["dx"]     # Diagnosis codes
-df_ndc  = ip.dct_files["ndc"]    # NDC codes
+df_base = ip.dct_files["base"]             # Header/base records
+df_line = ip.dct_files["line"]             # Line-level detail
+df_dx   = ip.dct_files["base_diag_codes"]  # Diagnosis codes
+df_ndc  = ip.dct_files["line_ndc_codes"]   # NDC codes
 ```
 
 ### Specifying Format
@@ -66,9 +66,9 @@ Each TAF claim type is split into sub-files:
 |--------|-------------|----------|
 | `h` (e.g., `iph`) | Header/base | `"base"` |
 | `l` (e.g., `ipl`) | Line-level detail | `"line"` |
-| `occr` (e.g., `ipoccr`) | Occurrence codes | `"occr"` |
-| `dx` (e.g., `ipdx`) | Diagnosis codes | `"dx"` |
-| `ndc` (e.g., `ipndc`) | NDC codes | `"ndc"` |
+| `occr` (e.g., `ipoccr`) | Occurrence codes | `"occurrence_code"` |
+| `dx` (e.g., `ipdx`) | Diagnosis codes | `"base_diag_codes"` |
+| `ndc` (e.g., `ipndc`) | NDC codes | `"line_ndc_codes"` |
 
 ## Which Format Should I Use?
 

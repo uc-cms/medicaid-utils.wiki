@@ -18,7 +18,7 @@ pip install -e .
 
 - **Python** >= 3.11 (tested on 3.11, 3.12, and 3.13)
 - **Core dependencies**: dask, pandas, numpy, pyarrow, scipy
-- **Optional**: distributed (for Dask cluster support), dask-jobqueue (for HPC/SLURM)
+- **Optional**: dask-jobqueue (for HPC/SLURM)
 
 All required dependencies are installed automatically via `pip install medicaid-utils`. See [`requirements.txt`](https://github.com/uc-cms/medicaid-utils/blob/master/requirements.txt) for the full list.
 

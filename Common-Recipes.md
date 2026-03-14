@@ -80,10 +80,11 @@ df_rx_flagged = rx_filter.flag_prescriptions(
 ```python
 from medicaid_utils.adapted_algorithms.py_elixhauser.elixhauser_comorbidity import score
 
-# For MAX data
+# For MAX data (LST_DIAG_CD is constructed during preprocessing)
 df_with_elix = score(ip.df, lst_diag_col_name="LST_DIAG_CD", cms_format="MAX")
 
-# For TAF data
+# For TAF data — first gather diagnosis codes into a list column
+ip.gather_bene_level_diag_ndc_codes()  # creates LST_DIAG_CD on dct_files["base"]
 df_with_elix = score(
     ip.dct_files["base"],
     lst_diag_col_name="LST_DIAG_CD",

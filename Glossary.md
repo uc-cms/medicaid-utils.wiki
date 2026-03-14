@@ -66,15 +66,15 @@ CMS terminology, acronyms, and column name conventions used throughout medicaid-
 
 | Column | Description |
 |--------|-------------|
-| `LST_DIAG_CD` | Comma-separated list of all diagnosis codes per beneficiary |
-| `LST_NDC` | Comma-separated list of all NDC codes per beneficiary |
+| `LST_DIAG_CD` | Comma-separated list of all diagnosis codes per beneficiary. MAX: created during preprocessing. TAF: created by calling `gather_bene_level_diag_ndc_codes()` |
+| `LST_NDC` | Comma-separated list of all NDC codes per beneficiary. MAX: created during preprocessing. TAF: created by calling `gather_bene_level_diag_ndc_codes()` |
 | `ed_use` | 1 if claim is an ED visit (any criterion) |
 | `ed_cpt` | 1 if ED identified via CPT codes (99281–99285) |
 | `ed_ub92` | 1 if ED identified via UB-92 revenue codes |
 | `ed_tos` | 1 if ED identified via Type of Service |
 | `ed_pos` | 1 if ED identified via Place of Service |
-| `missing_dob` | 1 if date of birth is missing |
-| `duplicated` | 1 if claim is a duplicate |
+| `excl_missing_dob` | 1 if date of birth is missing (used as exclusion filter) |
+| `excl_duplicated` | 1 if claim is a duplicate (used as exclusion filter) |
 
 ## CMS Data Resources
 

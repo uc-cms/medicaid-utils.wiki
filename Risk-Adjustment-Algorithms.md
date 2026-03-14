@@ -9,7 +9,12 @@ Flags 31 comorbidity groups from diagnosis codes (Elixhauser et al., 1998). The 
 ```python
 from medicaid_utils.adapted_algorithms.py_elixhauser.elixhauser_comorbidity import score
 
+# MAX — LST_DIAG_CD is constructed during preprocessing
 df_scored = score(ip.df, lst_diag_col_name="LST_DIAG_CD", cms_format="MAX")
+
+# TAF — must first gather diagnosis codes:
+# ip.gather_bene_level_diag_ndc_codes()  # creates LST_DIAG_CD on dct_files["base"]
+# df_scored = score(ip.dct_files["base"], lst_diag_col_name="LST_DIAG_CD", cms_format="TAF")
 ```
 
 Adds 31 binary columns (`ELX_GRP_1` through `ELX_GRP_31`) to the DataFrame.
@@ -66,7 +71,7 @@ from medicaid_utils.adapted_algorithms.py_ip_pqi.prevention_quality_indicators i
 df_adult, df_children = pqirecode(ip.df)
 ```
 
-Returns separate DataFrames for adult (TAPQ01–TAPQ16) and pediatric (TPQP14–TPQP15) PQI indicators.
+Returns separate DataFrames for adult (TAPQ01–TAPQ16) and pediatric (TAPD14–TAPD18) PQI indicators.
 
 ## NYU/Billings ED Classification
 

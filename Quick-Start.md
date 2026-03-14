@@ -47,7 +47,7 @@ from medicaid_utils.preprocessing import taf_ip, taf_ot, taf_ps
 ip = taf_ip.TAFIP(year=2019, state="AL", data_root="/path/to/data")
 ps = taf_ps.TAFPS(year=2019, state="AL", data_root="/path/to/data")
 
-# TAF data is in dct_files (keyed by subtype: "base", "line", "occr", "dx", "ndc")
+# TAF data is in dct_files (keyed by subtype: "base", "line", "occurrence_code", "base_diag_codes", "line_ndc_codes")
 df_ip_base = ip.dct_files["base"]
 ```
 
@@ -58,8 +58,12 @@ df_ip_base = ip.dct_files["base"]
 ```python
 from medicaid_utils.adapted_algorithms.py_elixhauser.elixhauser_comorbidity import score
 
-# Compute Elixhauser comorbidity score
+# Compute Elixhauser comorbidity score (MAX — LST_DIAG_CD is constructed during preprocessing)
 df_scored = score(ip.df, lst_diag_col_name="LST_DIAG_CD", cms_format="MAX")
+
+# For TAF, you must first gather diagnosis codes into a list column:
+# ip.gather_bene_level_diag_ndc_codes()  # creates LST_DIAG_CD on dct_files["base"]
+# df_scored = score(ip.dct_files["base"], lst_diag_col_name="LST_DIAG_CD", cms_format="TAF")
 ```
 
 ## 4. Extract a Patient Cohort
